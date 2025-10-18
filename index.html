@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة الجامعة - تحليل وتصميم النظام</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 40px 0;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            border-radius: 15px;
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3 {
+            color: #495057;
+            margin: 20px 0 15px 0;
+            font-size: 1.3rem;
+        }
+
+        .section p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .feature-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .feature-card li:before {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .diagram-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .diagram-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        /* Top navigation bar (RTL) */
+        .topbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            background: rgba(255,255,255,0.98);
+            border-bottom: 1px solid rgba(102,126,234,0.08);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            z-index: 1000;
+            direction: rtl;
+        }
+
+        .topbar .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .topbar .brand {
+            color: #333;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topbar nav ul {
+            list-style: none;
+            display: flex;
+            gap: 12px;
+            padding: 0;
+            margin: 0;
+            align-items: center;
+        }
+
+        .topbar nav a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .topbar nav a:hover {
+            background: rgba(102,126,234,0.08);
+            color: #4a57c6;
+        }
+
+        .topbar nav a.active {
+            background: #667eea;
+            color: white;
+            box-shadow: 0 6px 18px rgba(102,126,234,0.18);
+        }
+
+        /* push content below the fixed topbar */
+        .content-offset {
+            padding-top: 74px; /* height of topbar */
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border-right: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 40px 0;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .navigation {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top navigation bar -->
+    <header class="topbar" role="banner">
+        <div class="inner">
+            <div class="brand">
+                <i class="fas fa-university"></i>
+                <span>نظام إدارة الجامعة</span>
+            </div>
+            <nav role="navigation">
+                <ul>
+                    <li><a href="#summary">الملخص</a></li>
+                    <li><a href="#objectives">الأهداف</a></li>
+                    <li><a href="#database">قاموس البيانات</a></li>
+                    <li><a href="#architecture">المعمارية</a></li>
+                    <li><a href="#files">الملفات</a></li>
+                    <li><a href="#reports">التقارير</a></li>
+                    <li><a href="#forms">النماذج</a></li>
+                    <li><a href="#usecases">حالات الاستخدام</a></li>
+                    <li><a href="#diagrams">المخططات</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container content-offset">
+        <div class="header">
+            <h1><i class="fas fa-university"></i> نظام إدارة الجامعة</h1>
+            <p>تحليل وتصميم نظام متكامل لإدارة الجامعة</p>
+        </div>
+
+        <div class="main-content">
+            <section id="summary" class="section">
+                <h2><i class="fas fa-file-alt"></i> ملخص الحالة الدراسية</h2>
+                <p>يتناول هذا المشروع تحليل وتصميم نظام متكامل لإدارة الجامعة يهدف إلى أتمتة العمليات الإدارية والأكاديمية المختلفة داخل الجامعة. النظام مصمم لخدمة مختلف الفئات داخل الجامعة من طلاب وأساتذة وإداريين.</p>
+                
+                <div class="highlight">
+                    <strong>نطاق النظام:</strong> يغطي النظام الإدارة الأكاديمية، الإدارة المالية، الإدارة الإدارية، الخدمات الإلكترونية، وإدارة الموارد.
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h4><i class="fas fa-graduation-cap"></i> الإدارة الأكاديمية</h4>
+                        <ul>
+                            <li>تسجيل الطلاب وإدارة المقررات</li>
+                            <li>إدخال وتعديل العلامات</li>
+                            <li>حساب المعدلات التراكمية</li>
+                            <li>إصدار كشوف العلامات</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4><i class="fas fa-money-bill-wave"></i> الإدارة المالية</h4>
+                        <ul>
+                            <li>إدارة المصروفات والمدفوعات</li>
+                            <li>إدارة المنح والمساعدات المالية</li>
+                            <li>إصدار الفواتير والإيصالات</li>
+                            <li>تقارير مالية شاملة</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4><i class="fas fa-users-cog"></i> الإدارة الإدارية</h4>
+                        <ul>
+                            <li>إدارة الموظفين والأساتذة</li>
+                            <li>متابعة شؤون الطلبة</li>
+                            <li>إدارة الأقسام الأكاديمية</li>
+                            <li>إدارة الحضور والغياب</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4><i class="fas fa-laptop"></i> الخدمات الإلكترونية</h4>
+                        <ul>
+                            <li>بوابة إلكترونية للطلاب</li>
+                            <li>نظام إعلانات ومراسلات</li>
+                            <li>التواصل بين الفروع</li>
+                            <li>خدمات إلكترونية متكاملة</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="objectives" class="section">
+                <h2><i class="fas fa-bullseye"></i> الأهداف</h2>
+                <p>تم وضع مجموعة شاملة من الأهداف لتوجيه عملية التطوير وضمان تحقيق الفائدة القصوى من النظام.</p>
+
+                <h3>الأهداف الأكاديمية</h3>
+                <ul>
+                    <li><strong>تحسين جودة العملية التعليمية:</strong> من خلال تقديم أدوات فعالة لإدارة المقررات والعلامات</li>
+                    <li><strong>شفافية العلامات:</strong> تمكين الطلاب من الاطلاع على علاماتهم بسهولة وفي أي وقت</li>
+                    <li><strong>كفاءة إدخال العلامات:</strong> تسهيل عملية إدخال العلامات للأساتذة وتقليل الأخطاء</li>
+                </ul>
+
+                <h3>الأهداف الإدارية</h3>
+                <ul>
+                    <li><strong>أتمتة العمليات الإدارية:</strong> تقليل العمل اليدوي والمعالجة الورقية</li>
+                    <li><strong>توفير الوقت والجهد:</strong> تسريع العمليات الإدارية المختلفة</li>
+                    <li><strong>دقة البيانات:</strong> تقليل الأخطاء البشرية في إدخال البيانات</li>
+                </ul>
+
+                <h3>الأهداف المالية</h3>
+                <ul>
+                    <li><strong>إدارة المصروفات:</strong> متابعة دقيقة للمصروفات والمدفوعات</li>
+                    <li><strong>المنح والمساعدات:</strong> إدارة فعالة لبرامج المنح والمساعدات المالية</li>
+                    <li><strong>الشفافية المالية:</strong> توفير تقارير مالية واضحة ودقيقة</li>
+                </ul>
+            </section>
+
+            <section id="database" class="section">
+                <h2><i class="fas fa-database"></i> قاموس البيانات</h2>
+                <p>تم تصميم قاعدة بيانات متكاملة لإدارة جميع جوانب النظام بكفاءة وأمان.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>اسم الجدول</th>
+                                <th>الوصف</th>
+                                <th>العلاقات الرئيسية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Students</strong></td>
+                                <td>معلومات الطلاب الشخصية والأكاديمية</td>
+                                <td>يرتبط بـ Users, Majors, Enrollments</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Professors</strong></td>
+                                <td>معلومات الأساتذة والهيئة التدريسية</td>
+                                <td>يرتبط بـ Users, Departments, Courses</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Courses</strong></td>
+                                <td>معلومات المقررات الدراسية</td>
+                                <td>يرتبط بـ Departments, Enrollments, Grades</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Enrollments</strong></td>
+                                <td>سجلات تسجيل الطلاب في المقررات</td>
+                                <td>يرتبط بـ Students, Courses</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Grades</strong></td>
+                                <td>علامات الطلاب في المقررات</td>
+                                <td>يرتبط بـ Students, Courses, Professors</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="highlight">
+                    <strong>ميزات التصميم:</strong> تم تصميم قاعدة البيانات باستخدام معايير التطبيع لضمان عدم تكرار البيانات، مع مراعاة الأمان والخصوصية، وإمكانية التوسع المستقبلي.
+                </div>
+            </section>
+
+            <section id="architecture" class="section">
+                <h2><i class="fas fa-sitemap"></i> المعمارية المستخدمة</h2>
+                <p>تم اختيار المعمارية متعددة الطبقات (3-Tier Architecture) لأنها توفر المرونة، الأمان، وقابلية الصيانة والتوسع.</p>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h4><i class="fas fa-desktop"></i> طبقة العرض (Presentation Layer)</h4>
+                        <ul>
+                            <li>واجهة المستخدم الرسومية (GUI)</li>
+                            <li>صفحات الويب (HTML/CSS/JavaScript)</li>
+                            <li>نماذج الإدخال والتقارير</li>
+                            <li>لوحة التحكم للمستخدمين</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4><i class="fas fa-cogs"></i> طبقة المنطق التجاري (Business Logic Layer)</h4>
+                        <ul>
+                            <li>معالجة بيانات الطلاب والأساتذة</li>
+                            <li>حساب العلامات والمعدلات</li>
+                            <li>إدارة عمليات التسجيل</li>
+                            <li>التحقق من الصلاحيات والأمان</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4><i class="fas fa-server"></i> طبقة البيانات (Data Access Layer)</h4>
+                        <ul>
+                            <li>الاتصال بقاعدة البيانات</li>
+                            <li>تنفيذ الاستعلامات</li>
+                            <li>معالجة النتائج</li>
+                            <li>إدارة المعاملات</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="files" class="section">
+                <h2><i class="fas fa-folder-open"></i> الملفات المستخدمة</h2>
+                <p>تم تنظيم الملفات حسب وظيفتها ونوعها لضمان سهولة الصيانة والتطوير.</p>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h4><i class="fas fa-database"></i> ملفات قاعدة البيانات</h4>
+                        <ul>
+                            <li>university_db.sql - إنشاء الجداول</li>
+                            <li>university_data.sql - البيانات الابتدائية</li>
+                            <li>university_backup.sql - النسخ الاحتياطي</li>
+                            <li>database_config.php - إعدادات الاتصال</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4><i class="fas fa-code"></i> ملفات الواجهة الأمامية</h4>
+                        <ul>
+                            <li>index.html - الصفحة الرئيسية</li>
+                            <li>login.html - تسجيل الدخول</li>
+                            <li>dashboard.html - لوحة التحكم</li>
+                            <li>main.css - الأنماط الرئيسية</li>
+                            <li>main.js - الدوال الجافاسكريبت</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4><i class="fas fa-server"></i> ملفات الخادم</h4>
+                        <ul>
+                            <li>auth.php - نظام المصادقة</li>
+                            <li>student_manager.php - إدارة الطلاب</li>
+                            <li>grade_manager.php - إدارة العلامات</li>
+                            <li>report_generator.php - توليد التقارير</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reports" class="section">
+                <h2><i class="fas fa-chart-bar"></i> التقارير المستخدمة</h2>
+                <p>يوفر النظام مجموعة متنوعة من التقارير لتلبية احتياجات مختلف المستخدمين.</p>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h4><i class="fas fa-file-alt"></i> التقارير الأكاديمية</h4>
+                        <ul>
+                            <li>كشف العلامات الشامل</li>
+                            <li>تقرير المعدل التراكمي</li>
+                            <li>تقرير المقررات المفتوحة</li>
+                            <li>تقرير الحضور والغياب</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4><i class="fas fa-users"></i> التقارير الإدارية</h4>
+                        <ul>
+                            <li>تقرير الطلاب المسجلين</li>
+                            <li>تقرير أداء الأقسام</li>
+                            <li>تقرير الموظفين والأساتذة</li>
+                            <li>إحصائيات التخرج</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4><i class="fas fa-money-bill-wave"></i> التقارير المالية</h4>
+                        <ul>
+                            <li>تقرير المصروفات والمدفوعات</li>
+                            <li>تقرير المنح والمساعدات</li>
+                            <li>تقرير الديون المتأخرة</li>
+                            <li>التحليل المالي الشهري</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="forms" class="section">
+                <h2><i class="fas fa-edit"></i> نماذج الإدخال</h2>
+                <p>تم تصميم نماذج إدخال سهلة الاستخدام مع التحقق من صحة البيانات.</p>
+
+                <h3>نموذج تسجيل الطالب</h3>
+                <p>يحتوي النموذج على الأقسام التالية:</p>
+                <ul>
+                    <li><strong>المعلومات الشخصية:</strong> الاسم، الجنس، تاريخ الميلاد، الجنسية</li>
+                    <li><strong>المعلومات الأكاديمية:</strong> التخصص، الكلية، نوع الدراسة</li>
+                    <li><strong>المعلومات الاتصالية:</strong> الهاتف، البريد الإلكتروني، العنوان</li>
+                    <li><strong>معلومات ولي الأمر:</strong> الاسم، صلة القرابة، وسائل الاتصال</li>
+                    <li><strong>المرفقات:</strong> صورة شخصية، شهادات، بطاقة هوية</li>
+                </ul>
+
+                <div class="highlight">
+                    <strong>مميزات النموذج:</strong> تحقق فوري من البيانات، حفظ تلقائي، دعم اللغات المتعددة، وسهل الاستخدام.
+                </div>
+            </section>
+
+            <section id="usecases" class="section">
+                <h2><i class="fas fa-user-check"></i> حالات الاستخدام والمتفاعلين</h2>
+                <p>تم تحديد المتفاعلين الرئيسيين في النظام ووظائفهم.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المتفاعل</th>
+                                <th>الوصف</th>
+                                <th>الوظائف الرئيسية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>الطالب</strong></td>
+                                <td>المستخدم الرئيسي للنظام</td>
+                                <td>تسجيل المقررات، الاطلاع على العلامات، تحديث المعلومات</td>
+                            </tr>
+                            <tr>
+                                <td><strong>الأستاذ</strong></td>
+                                <td>عضو هيئة التدريس</td>
+                                <td>إدخال العلامات، إدارة المقررات، التواصل مع الطلاب</td>
+                            </tr>
+                            <tr>
+                                <td><strong>المسؤول</strong></td>
+                                <td>مدير النظام</td>
+                                <td>إدارة المستخدمين، إعدادات النظام، التقارير</td>
+                            </tr>
+                            <tr>
+                                <td><strong>قسم التسجيل</strong></td>
+                                <td>موظفو التسجيل</td>
+                                <td>فتح التسجيل، قبول الطلاب، إدارة القبول</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="diagrams" class="section">
+                <h2><i class="fas fa-project-diagram"></i> المخططات البيانية</h2>
+                <p>تم إنشاء مجموعة من المخططات البيانية لتوضيح تصميم النظام.</p>
+
+                <div class="diagram-container">
+                    <h3>مخطط حالات الاستخدام</h3>
+                    <p>يوضح العلاقات بين المتفاعلين ووظائف النظام</p>
+                    <img src="usecase-real-diagram.png" alt="مخطط حالات الاستخدام" />
+                </div>
+
+                <div class="diagram-container">
+                    <h3>مخطط الأصناف</h3>
+                    <p>يوضح هيكلة الأصناف والعلاقات بينها</p>
+                    <img src="classes-real-diagram.png" alt="مخطط الأصناف" />
+                </div>
+
+                <div class="diagram-container">
+                    <h3>مخطط التسلسل التشاؤمي</h3>
+                    <p>يوضح سيناريو محاولة دخول خاطئة ومعالجتها</p>
+                    <img src="sequence-real-diagram.png" alt="مخطط التسلسل" />
+                </div>
+
+                <div class="diagram-container">
+                    <h3>مخطط النشاط</h3>
+                    <p>يوضح عملية استعلام عن علامات الطالب</p>
+                    <img src="activity-real-diagram.png" alt="مخطط النشاط" />
+                </div>
+
+                <div class="diagram-container">
+                    <h3>مخطط الحالة</h3>
+                    <p>يوضح مراحل عملية تسجيل الطالب في المقررات</p>
+                    <img src="state-real-diagram.png" alt="مخطط الحالة" />
+                </div>
+            </section>
+
+            <section class="section">
+                <h2><i class="fas fa-download"></i> تحميل الملفات والوثائق</h2>
+                <p>يمكنك تحميل جميع ملفات المشروع ووثائقه من الروابط التالية:</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h4><i class="fas fa-file-alt"></i> ملخص المشروع</h4>
+                        <p>ملخص شامل لجميع مراحل المشروع والإنجازات</p>
+                        <a href="ملخص_المشروع.md" class="btn" target="_blank">
+                            <i class="fas fa-download"></i> تحميل الملخص
+                        </a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4><i class="fas fa-file-excel"></i> قاموس البيانات والمعمارية</h4>
+                        <p>ملف Excel يحتوي على قاموس البيانات وتفاصيل المعمارية</p>
+                        <a href="قاموس_البيانات_والمعمارية.xlsx" class="btn" target="_blank">
+                            <i class="fas fa-download"></i> تحميل Excel
+                        </a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4><i class="fas fa-file-pdf"></i> الوثائق الكاملة</h4>
+                        <p>ملف PDF يحتوي على جميع وثائق المشروع</p>
+                        <a href="وثائق_نظام_إدارة_الجامعة.pdf" class="btn" target="_blank">
+                            <i class="fas fa-download"></i> تحميل PDF
+                        </a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4><i class="fas fa-folder"></i> المشروع كاملاً</h4>
+                        <p>ملف مضغوط يحتوي على جميع ملفات المشروع</p>
+                        <a href="university-system-project.tar.gz" class="btn" target="_blank">
+                            <i class="fas fa-download"></i> تحميل المشروع
+                        </a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4><i class="fas fa-file-code"></i> ملفات Markdown</h4>
+                        <p>جميع ملفات التوثيق بصيغة Markdown</p>
+                        <a href="#" class="btn" onclick="downloadAllMarkdown()">
+                            <i class="fas fa-download"></i> تحميل Markdown
+                        </a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4><i class="fas fa-images"></i> المخططات البيانية</h4>
+                        <p>جميع المخططات الواقعية بصيغة PNG</p>
+                        <a href="#" class="btn" onclick="downloadAllDiagrams()">
+                            <i class="fas fa-download"></i> تحميل المخططات
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#" class="btn" onclick="window.print()">
+                    <i class="fas fa-print"></i> طباعة الصفحة
+                </a>
+                <a href="#" class="btn btn-secondary" onclick="sharePage()">
+                    <i class="fas fa-share"></i> مشاركة الصفحة
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2024 نظام إدارة الجامعة. جميع الحقوق محفوظة.</p>
+        <p>تم التطوير باستخدام أحدث التقنيات وأفضل الممارسات</p>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links (topbar only)
+        document.querySelectorAll('.topbar a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const yOffset = -60; // adjust for fixed topbar height
+                    const y = target.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                    window.scrollTo({ top: y, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add active class to navigation items
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('.topbar a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section, .feature-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // دالة تحميل جميع ملفات Markdown
+        function downloadAllMarkdown() {
+            const markdownFiles = [
+                'ملخص_الحالة_الدراسية.md',
+                'الأهداف.md',
+                'قاموس_البيانات.md',
+                'نوع_المعمارية.md',
+                'اسماء_الملفات_وانواعها.md',
+                'التقارير_وقاموس_البيانات.md',
+                'شاشات_الادخال_والتصميم.md',
+                'حالات_الاستخدام_والمتفاعلين.md',
+                'mermaid_usecase.md',
+                'mermaid_classes.md',
+                'mermaid_sequence_login.md',
+                'mermaid_activity.md',
+                'mermaid_state.md'
+            ];
+            
+            markdownFiles.forEach(file => {
+                const link = document.createElement('a');
+                link.href = file;
+                link.download = file;
+                link.click();
+            });
+        }
+
+        // دالة تحميل جميع المخططات
+        function downloadAllDiagrams() {
+            const diagramFiles = [
+                'usecase-real-diagram.png',
+                'classes-real-diagram.png',
+                'sequence-real-diagram.png',
+                'activity-real-diagram.png',
+                'state-real-diagram.png'
+            ];
+            
+            diagramFiles.forEach(file => {
+                const link = document.createElement('a');
+                link.href = file;
+                link.download = file;
+                link.click();
+            });
+        }
+
+        // دالة مشاركة الصفحة (محدثة)
+        function sharePage() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'نظام إدارة الجامعة - تحليل وتصميم النظام',
+                    text: 'مشروع تحليل وتصميم نظام متكامل لإدارة الجامعة',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                const subject = 'نظام إدارة الجامعة - تحليل وتصميم النظام';
+                const body = 'رابط المشروع: ' + window.location.href;
+                window.open('mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+            }
+        }
+    </script>
+</body>
+</html>
